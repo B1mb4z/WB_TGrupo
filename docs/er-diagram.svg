@@ -1,0 +1,36 @@
+<svg width="720" height="360" viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="360" fill="#ffffff"/>
+
+  <!-- USUARIOS -->
+  <g>
+    <rect x="40" y="40" width="240" height="190" fill="#eef3ff" stroke="#2b4f9b" stroke-width="2"/>
+    <rect x="40" y="40" width="240" height="36" fill="#2b4f9b"/>
+    <text x="160" y="64" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="16" font-weight="bold">usuarios</text>
+
+    <text x="56" y="98" font-family="Arial" font-size="13" fill="#1a1a1a">PK  id (SERIAL)</text>
+    <text x="56" y="124" font-family="Arial" font-size="13" fill="#1a1a1a">nome (VARCHAR)</text>
+    <text x="56" y="150" font-family="Arial" font-size="13" fill="#1a1a1a">email (VARCHAR, UNIQUE)</text>
+    <text x="56" y="176" font-family="Arial" font-size="13" fill="#1a1a1a">criado_em (TIMESTAMP)</text>
+  </g>
+
+  <!-- TAREFAS -->
+  <g>
+    <rect x="430" y="40" width="250" height="270" fill="#fff4ec" stroke="#b9551c" stroke-width="2"/>
+    <rect x="430" y="40" width="250" height="36" fill="#b9551c"/>
+    <text x="555" y="64" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="16" font-weight="bold">tarefas</text>
+
+    <text x="446" y="98" font-family="Arial" font-size="13" fill="#1a1a1a">PK  id (SERIAL)</text>
+    <text x="446" y="124" font-family="Arial" font-size="13" fill="#1a1a1a">titulo (VARCHAR)</text>
+    <text x="446" y="150" font-family="Arial" font-size="13" fill="#1a1a1a">descricao (TEXT)</text>
+    <text x="446" y="176" font-family="Arial" font-size="13" fill="#1a1a1a">status (VARCHAR)</text>
+    <text x="446" y="202" font-family="Arial" font-size="13" fill="#1a1a1a">prazo (DATE)</text>
+    <text x="446" y="228" font-family="Arial" font-size="13" fill="#1a1a1a">FK  usuario_id</text>
+    <text x="446" y="254" font-family="Arial" font-size="13" fill="#1a1a1a">criado_em (TIMESTAMP)</text>
+  </g>
+
+  <!-- Relationship line -->
+  <line x1="280" y1="135" x2="430" y2="228" stroke="#444444" stroke-width="2"/>
+  <text x="300" y="155" font-family="Arial" font-size="13" fill="#444444">1</text>
+  <text x="400" y="210" font-family="Arial" font-size="13" fill="#444444">N</text>
+  <text x="300" y="335" font-family="Arial" font-size="13" fill="#444444">Um usuario pode ter varias tarefas atribuidas (1:N)</text>
+</svg>
