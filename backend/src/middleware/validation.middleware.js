@@ -23,4 +23,21 @@ function validarTarefa(req, res, next) {
   next();
 }
 
-module.exports = { validarTarefa, STATUS_VALIDOS };
+// Middleware de validacao dos dados de usuario
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function validarUsuario(req, res, next) {
+  const { nome, email } = req.body;
+
+  if (!nome || nome.trim() === "") {
+    return res.status(400).json({ mensagem: "O campo 'nome' e obrigatorio." });
+  }
+
+  if (!email || !EMAIL_REGEX.test(email)) {
+    return res.status(400).json({ mensagem: "Informe um email valido." });
+  }
+
+  next();
+}
+
+module.exports = { validarTarefa, STATUS_VALIDOS, validarUsuario };

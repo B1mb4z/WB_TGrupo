@@ -1,4 +1,4 @@
-// Controller: funcoes do recurso "usuarios" (apenas leitura, usado para atribuir tarefas)
+// Controller: funcoes do recurso "usuarios"
 const usuarioModel = require("../models/usuario.model");
 
 async function listar(req, res, next) {
@@ -10,4 +10,16 @@ async function listar(req, res, next) {
   }
 }
 
-module.exports = { listar };
+async function criar(req, res, next) {
+  try {
+    const novoUsuario = await usuarioModel.criar(req.body);
+    res.status(201).json(novoUsuario);
+  } catch (erro) {
+    if (erro.code === "23505") {
+      return res.status(409).json({ mensagem: "Ja existe um cadastro com este email." });
+    }
+    next(erro);
+  }
+}
+
+module.exports = { listar, criar };

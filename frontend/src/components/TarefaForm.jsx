@@ -2,9 +2,13 @@
 import { useState, useEffect } from "react";
 
 const vazio = { titulo: "", descricao: "", status: "pendente", prazo: "", usuario_id: "" };
+const usuarioVazio = { nome: "", email: "" };
 
-function TarefaForm({ usuarios, tarefaEditando, onSalvar, onCancelar }) {
-  const [form, setForm] = useState(vazio);
+function TarefaForm({ usuarios, tarefaEditando, onSalvar, onCancelar, onAdicionarUsuario }) {
+    const [form, setForm] = useState(vazio);
+    const [mostrarNovoUsuario, setMostrarNovoUsuario] = useState(false);
+    const [novoUsuario, setNovoUsuario] = useState(usuarioVazio);
+    const [erroUsuario, setErroUsuario] = useState("");
 
   // Quando o usuario clica em "Editar" numa tarefa, preenche o formulario
   useEffect(() => {
@@ -29,6 +33,24 @@ function TarefaForm({ usuarios, tarefaEditando, onSalvar, onCancelar }) {
   function handleSubmit(evento) {
     evento.preventDefault();
     onSalvar(form);
+  }
+
+  function handleNovoUsuarioChange(evento) {
+      const { name, value } = evento.target;
+      setNovoUsuario((atual) => ({ ...atual, [name]: value }));
+  }
+
+  async function handleAdicionarUsuario(evento) {
+      evento.preventDefault();
+      setErroUsuario("");
+      try {
+          const usuarioCriado = await onAdicionarUsuario(novoUsuario);
+          setForm((atual) => ({ ...atual, usuario_id: usuarioCriado.id }));
+          setNovoUsuario(usuarioVazio);
+          setMostrarNovoUsuario(false);
+      } catch (erro) {
+          setErroUsuario(erro.message);
+      }
   }
 
   return (
@@ -60,6 +82,44 @@ function TarefaForm({ usuarios, tarefaEditando, onSalvar, onCancelar }) {
           </option>
         ))}
       </select>
+
+      <button
+          type="button"
+          className="btn-link"
+          onClick={() => {
+              setErroUsuario("");
+              setMostrarNovoUsuario((atual) => !atual);
+          }}
+      >
+          {mostrarNovoUsuario ? "Cancelar nova pessoa" : "+ Adicionar nova pessoa"}
+      </button>
+
+      {mostrarNovoUsuario && (
+            <div className="bloco-usuario">
+                {erroUsuario && <p className="mensagem mensagem-erro">{erroUsuario}</p>}
+
+                <label>Nome</label>
+                <input
+                    name="nome"
+                    value={novoUsuario.nome}
+                    onChange={handleNovoUsuarioChange}
+                    placeholder="Nome da pessoa"
+                />
+
+                <label>Email</label>
+                <input
+                    name="email"
+                    type="email"
+                    value={novoUsuario.email}
+                    onChange={handleNovoUsuarioChange}
+                    placeholder="email@exemplo.com"
+                />
+
+                <button type="button" className="btn-primario" onClick={handleAdicionarUsuario}>
+                    Salvar pessoa
+                </button>
+            </div>
+      )}
 
       <div className="acoes-form">
         <button type="submit" className="btn-primario">

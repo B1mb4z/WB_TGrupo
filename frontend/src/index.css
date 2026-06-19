@@ -73,6 +73,44 @@ form.tarefa-form textarea {
   margin-top: 14px;
 }
 
+.btn-link {
+  display: inline-block;
+  background: none;
+  color: #2b4f9b;
+  padding: 6px 0;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.bloco-usuario {
+  background: #f3f5fb;
+  border: 1px dashed #b0b8d0;
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 6px;
+}
+
+.bloco-usuario label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.bloco-usuario input {
+  width: 100%;
+  padding: 6px 8px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.bloco-usuario .btn-primario {
+  margin-top: 10px;
+}
+
 button {
   cursor: pointer;
   border: none;

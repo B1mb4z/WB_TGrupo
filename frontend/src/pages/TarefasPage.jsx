@@ -8,6 +8,7 @@ import {
   criarTarefa,
   atualizarTarefa,
   apagarTarefa,
+  criarUsuario,
   login,
 } from "../api.js";
 
@@ -77,7 +78,12 @@ function TarefasPage() {
       setMensagem({ tipo: "erro", texto: erro.message });
     }
   }
-
+  async function handleCriarUsuario(dadosUsuario) {
+    const usuarioCriado = await criarUsuario(token, dadosUsuario);
+    setUsuarios((atual) => [...atual, usuarioCriado]);
+    setMensagem({ tipo: "sucesso", texto: "Pessoa adicionada com sucesso." });
+    return usuarioCriado;
+  }
   return (
     <div className="container">
       <h1>Gestao de Tarefas de Equipa</h1>
@@ -125,6 +131,7 @@ function TarefasPage() {
           tarefaEditando={tarefaEditando}
           onSalvar={handleSalvar}
           onCancelar={() => setTarefaEditando(null)}
+          onAdicionarUsuario={handleCriarUsuario}
         />
       )}
 

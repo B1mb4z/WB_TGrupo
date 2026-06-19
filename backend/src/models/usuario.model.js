@@ -6,4 +6,12 @@ async function listarTodos() {
   return resultado.rows;
 }
 
-module.exports = { listarTodos };
+async function criar({ nome, email }) {
+  const resultado = await pool.query(
+    `INSERT INTO usuarios (nome, email) VALUES ($1, $2) RETURNING *`,
+    [nome, email]
+  );
+  return resultado.rows[0];
+}
+
+module.exports = { listarTodos, criar };
