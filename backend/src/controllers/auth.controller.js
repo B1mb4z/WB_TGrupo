@@ -1,12 +1,21 @@
-//login simples que devolve o token fixo usado nas rotas privadas
+//login valida as credenciais e devolve um JWT assinado
 require("dotenv").config();
+const jwt = require("jsonwebtoken");
 
 function login(req, res) {
   const { usuario, senha } = req.body;
 
+  if (!usuario || !senha) {
+    return res.status(400).json({ mensagem: "Informe 'usuario' e 'senha'." });
+  }
 
-  if (usuario === "admin" && senha === "admin123") {
-    return res.json({ token: process.env.AUTH_TOKEN });
+  if (usuario === process.env.ADMIN_USER && senha === process.env.ADMIN_PASSWORD) {
+    const token = jwt.sign(
+      { usuario, role: "admin" },
+      process.env.JWT_SECRET,
+      { expiresIn: process.env.JWT_EXPIRES_IN}
+    );
+    return res.json({ token });
   }
 
   return res.status(401).json({ mensagem: "Usuario ou senha invalidos." });

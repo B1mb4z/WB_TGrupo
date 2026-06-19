@@ -75,3 +75,19 @@ export async function apagarTarefa(token, id) {
   }
   return dados;
 }
+
+export async function criarUsuario(token, usuario) {
+  const resposta = await fetch(`${API_URL}/usuarios`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(usuario),
+  });
+  const dados = await resposta.json();
+  if (!resposta.ok) {
+    throw new Error(dados.mensagem || "Erro ao adicionar pessoa.");
+  }
+  return dados;
+}
